@@ -6,9 +6,9 @@ from drf_yasg import openapi
 
 schema_view = get_schema_view(
    openapi.Info(
-      title="alx_travel_app API",
+      title="ALX Travel App API",
       default_version='v1',
-      description="API documentation for alx_travel_app",
+      description="API for ALX Travel App - Listings and Bookings",
    ),
    public=True,
    permission_classes=(permissions.AllowAny,),
@@ -16,7 +16,8 @@ schema_view = get_schema_view(
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('api/', include('listings.urls')),  # point to your app URLs
+    path('api/', include('listings.urls')),
+    path('api-auth/', include('rest_framework.urls')),
     path('swagger/', schema_view.with_ui('swagger', cache_timeout=0), name='schema-swagger-ui'),
     path('redoc/', schema_view.with_ui('redoc', cache_timeout=0), name='schema-redoc'),
 ]

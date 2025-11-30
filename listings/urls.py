@@ -1,6 +1,12 @@
-﻿from django.urls import path
+﻿from django.urls import path, include
+from rest_framework import routers
 from . import views
 
+router = routers.DefaultRouter()
+router.register(r'listings', views.ListingViewSet)
+router.register(r'bookings', views.BookingViewSet)
+
 urlpatterns = [
-    path('', views.index, name='listings-index'),  # placeholder endpoint
+    path('', views.index, name='listings-index'),
+    path('', include(router.urls)),
 ]

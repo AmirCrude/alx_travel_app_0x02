@@ -1,7 +1,6 @@
 ﻿from rest_framework import serializers
 from .models import Listing, Booking, Review
 
-# --- Review Serializer (for nesting) ---
 class ReviewSerializer(serializers.ModelSerializer):
     reviewer_username = serializers.CharField(source='reviewer.username', read_only=True)
     
@@ -9,7 +8,6 @@ class ReviewSerializer(serializers.ModelSerializer):
         model = Review
         fields = ['id', 'reviewer_username', 'rating', 'comment', 'created_at']
 
-# --- Booking Serializer ---
 class BookingSerializer(serializers.ModelSerializer):
     guest_username = serializers.CharField(source='guest.username', read_only=True)
     
@@ -21,7 +19,6 @@ class BookingSerializer(serializers.ModelSerializer):
         ]
         read_only_fields = ['id', 'created_at']
 
-# --- Listing Serializer ---
 class ListingSerializer(serializers.ModelSerializer):
     host_username = serializers.CharField(source='host.username', read_only=True)
     reviews = ReviewSerializer(many=True, read_only=True) 
