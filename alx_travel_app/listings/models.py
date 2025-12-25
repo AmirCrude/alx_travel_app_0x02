@@ -102,3 +102,50 @@ class Review(models.Model):
     class Meta:
         # Ensures uniqueness: One reviewer, one review per listing
         unique_together = ('listing', 'reviewer')
+
+# Add this after your existing models in listings/models.py
+
+class Payment(models.Model):
+    # Link to Booking (One-to-One relationship)
+    booking = models.OneToOneField(
+        Booking,
+        on_delete=models.CASCADE,
+        related_name='payment',
+        null=True,
+        blank=True
+    )
+    
+    # Transaction reference (unique for Chapa)
+    tx_ref = models.CharField(max_length=100, unique=True)
+    
+    # Amount in ETB (Chapa's default currency)
+    amount = models.DecimalField(max_digits=10, decimal_places=2)
+    
+    # Chapa response fields
+    chapa_transaction_id = models.CharField(max_length=100, blank=True, null=True)
+    
+    # Status tracking
+    STATUS_CHOICES = (
+        ('pending', 'Pending'),
+        ('success', 'Success'),
+        ('failed', 'Failed'),
+    )
+    status = models.CharField(max_length=10, choices=STATUS_CHOICES, default='pending')
+    
+    # Payment method (if provided by Chapa)
+    payment_method = models.CharField(max_length=50, blank=True, null=True)
+    
+    # Customer details (from booking)
+    customer_email = models.EmailField()
+    customer_first_name = models.CharField(max_length=100)
+    customer_last_name = models.CharField(max_length=100)
+    
+    # Timestamps
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+    
+    def __str__(self):
+        return f"Payment {self.tx_ref} - {self.status} - ${self.amount}"
+    
+    class Meta:
+        ordering = ['-created_at']

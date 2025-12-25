@@ -1,5 +1,5 @@
 ﻿from rest_framework import serializers
-from .models import Listing, Booking, Review
+from .models import Listing, Booking, Review, Payment
 
 class ReviewSerializer(serializers.ModelSerializer):
     reviewer_username = serializers.CharField(source='reviewer.username', read_only=True)
@@ -39,3 +39,16 @@ class ListingSerializer(serializers.ModelSerializer):
             return 0.0
         total_rating = sum([review.rating for review in reviews])
         return round(total_rating / len(reviews), 2)
+    
+class PaymentSerializer(serializers.ModelSerializer):
+    booking_details = BookingSerializer(source='booking', read_only=True)
+    
+    class Meta:
+        model = Payment
+        fields = [
+            'id', 'booking', 'booking_details', 'tx_ref', 'amount', 
+            'chapa_transaction_id', 'status', 'payment_method',
+            'customer_email', 'customer_first_name', 'customer_last_name',
+            'created_at', 'updated_at'
+        ]
+        read_only_fields = ['id', 'created_at', 'updated_at', 'chapa_transaction_id']

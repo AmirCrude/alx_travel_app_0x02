@@ -9,4 +9,9 @@ router.register(r'bookings', views.BookingViewSet)
 urlpatterns = [
     path('', views.index, name='listings-index'),
     path('', include(router.urls)),
+    
+    # Payment URLs
+    path('bookings/<int:booking_id>/pay/', views.initiate_payment, name='initiate-payment'),
+    path('payments/verify/', views.verify_payment, name='verify-payment'),
+    path('bookings/<int:booking_id>/payment-status/', views.get_payment_status, name='payment-status'),
 ]
